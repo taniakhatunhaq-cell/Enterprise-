@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tania Enterprise</title>
+
+<style>
+body { margin:0; font-family:Arial; background:#f5f5f5; }
+
+/* HERO */
+.hero {
+  background:url('https://i.ibb.co/F4y4vcn0/32-B77-D17-AEB4-4123-9863-685-A000228-F4.png') center/cover;
+  color:white;
+  text-align:center;
+  padding:100px 20px;
+}
+
+/* SECTION */
+.section { padding:30px; text-align:center; }
+
+/* PRODUCTS */
+.products { display:flex; flex-wrap:wrap; justify-content:center; }
+.product {
+  background:white;
+  margin:10px;
+  padding:15px;
+  width:250px;
+  border-radius:10px;
+  box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+.product img { width:100%; border-radius:10px; }
+
+input, select {
+  width:100%;
+  padding:8px;
+  margin:5px 0;
+}
+
+/* BUTTON */
+.btn {
+  background:#007bff;
+  color:white;
+  padding:10px;
+  display:block;
+  text-decoration:none;
+  margin-top:5px;
+}
+
+/* STICKY */
+.sticky {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+}
+.call { background:blue; }
+.whatsapp { background:green; }
+</style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+<h1>Tania Enterprise</h1>
+<p>সিমেন্ট, রড, ইট, বালি সুলভ মূল্যে পাওয়া যায়</p>
+</section>
+
+<!-- PRODUCTS + PRICE EDIT -->
+<section class="section">
+<h2>Price List (Edit Anytime)</h2>
+
+<div class="products">
+
+<div class="product">
+<img src="https://i.ibb.co/rGwQrrXQ/IMG-4770.jpg">
+<p>ইট (Bricks)</p>
+<input type="number" id="brickPrice" value="8">
+<p>₹ <span id="brickShow">8</span> / piece</p>
+</div>
+
+<div class="product">
+<img src="https://i.ibb.co/HDcNsCCJ/IMG-4771.jpg">
+<p>বালি (Sand)</p>
+<input type="number" id="sandPrice" value="1200">
+<p>₹ <span id="sandShow">1200</span></p>
+</div>
+
+<div class="product">
+<img src="https://i.ibb.co/YFvjX8rd/IMG-4772.jpg">
+<p>সিমেন্ট (Cement)</p>
+<input type="number" id="cementPrice" value="380">
+<p>₹ <span id="cementShow">380</span></p>
+</div>
+
+</div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="section">
+<h2>Price Calculator</h2>
+
+<select id="product">
+<option value="brick">ইট</option>
+<option value="sand">বালি</option>
+<option value="cement">সিমেন্ট</option>
+</select>
+
+<input type="number" id="qty" placeholder="Quantity">
+
+<button class="btn" onclick="calculate()">Calculate</button>
+
+<h3 id="total"></h3>
+</section>
+
+<!-- BULK ORDER -->
+<section class="section">
+<h2>Bulk Order</h2>
+
+<input type="text" id="name" placeholder="নাম">
+<input type="text" id="phone" placeholder="মোবাইল">
+
+<button class="btn" onclick="order()">Order via WhatsApp</button>
+</section>
+
+<!-- GOOGLE MAP -->
+<section class="section">
+<h2>Our Location</h2>
+
+<iframe 
+src="https://maps.google.com/maps?q=Memanpur&t=&z=13&ie=UTF8&iwloc=&output=embed"
+width="100%" height="300" style="border:0;">
+</iframe>
+
+</section>
+
+<!-- STICKY -->
+<div class="sticky">
+<a class="btn call" href="tel:9123991412">📞</a>
+<a class="btn whatsapp" href="https://wa.me/919123991412">💬</a>
+</div>
+
+<script>
+
+// LIVE PRICE UPDATE
+function updatePrices(){
+  brickShow.innerText = brickPrice.value;
+  sandShow.innerText = sandPrice.value;
+  cementShow.innerText = cementPrice.value;
+}
+
+setInterval(updatePrices, 500);
+
+// CALCULATOR
+function calculate(){
+  let p = product.value;
+  let q = qty.value;
+
+  let price = 0;
+
+  if(p=="brick") price = brickPrice.value;
+  if(p=="sand") price = sandPrice.value;
+  if(p=="cement") price = cementPrice.value;
+
+  let totalPrice = price * q;
+  total.innerText = "Total: ₹ " + totalPrice;
+}
+
+// ORDER SYSTEM
+function order(){
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+  let p = product.value;
+  let q = qty.value;
+
+  let msg = `নাম: ${name}%0Aফোন: ${phone}%0Aপণ্য: ${p}%0Aপরিমাণ: ${q}`;
+
+  window.open(`https://wa.me/919123991412?text=${msg}`);
+}
+
+</script>
+
+</body>
+</html>
